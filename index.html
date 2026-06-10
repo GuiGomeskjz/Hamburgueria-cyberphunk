@@ -17,20 +17,62 @@
       <a href="#faq">FAQ</a>
       <a href="#contato">Contato</a>
     </nav>
-    <div class="cart">
+    <div class="cart" onclick="abrirCarrinho()">
       🛒 Carrinho <span id="cartCount">0</span>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <h1>O sabor do futuro</h1>
-    <p>Smash burgers feitos na hora, carne fresca e muito sabor.</p>
-    <div class="hero-buttons">
-      <button class="btn-primary" onclick="fazerPedido()">Fazer pedido</button>
-      <button class="btn-secondary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Ver menu</button>
+  <!-- HERO com imagem de fundo -->
+  <<section class="hero" id="home">
+  <div class="container">
+
+    <div class="hero-content">
+      <h1 class="hero-title">
+        O  SABOR DO
+        <span class="glitch">FUTURO</span>
+      </h1>
+
+      <p class="hero-sub">
+        Smash burgers feitos na hora, carne fresca e muito sabor.
+      </p>
+
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="fazerPedido()">
+          Fazer Pedido
+        </button>
+
+        <button class="btn-secondary"
+          onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+          Ver Menu
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">2000+</span>
+          <span class="stat-label">CLIENTES</span>
+        </div>
+
+        <div class="stat">
+          <span class="stat-num">4.9★</span>
+          <span class="stat-label">AVALIAÇÕES</span>
+        </div>
+
+        <div class="stat">
+          <span class="stat-num">67+</span>
+          <span class="stat-label">COMBOS</span>
+        </div>
+      </div>
     </div>
-  </section>
+
+    <div class="hero-image-wrap">
+      <div class="image-frame">
+        <img src="./hero-burger.png" alt="Neon Burger">
+      </div>
+    </div>
+
+  </div>
+</section>
 
   <!-- MENU -->
   <section id="menu">
@@ -46,7 +88,7 @@
           <p>Dois smash patties 120g, queijo americano defumado, molho especial e pickles crocantes.</p>
           <div class="card-footer">
             <span class="price">R$ 32,90</span>
-            <button class="btn-add" onclick="adicionarItem(this, 'Neon Smash', 'R$ 32,90')">+ Adicionar</button>
+            <button class="btn-add" onclick="adicionarItem(this, 'Neon Smash', 32.90)">+ Adicionar</button>
           </div>
         </div>
       </div>
@@ -58,7 +100,7 @@
           <p>Triple smash 180g, cheddar derretido, bacon crocante, cebola caramelizada e aioli de pimenta.</p>
           <div class="card-footer">
             <span class="price">R$ 44,90</span>
-            <button class="btn-add" onclick="adicionarItem(this, 'Volt Double', 'R$ 44,90')">+ Adicionar</button>
+            <button class="btn-add" onclick="adicionarItem(this, 'Volt Double', 44.90)">+ Adicionar</button>
           </div>
         </div>
       </div>
@@ -70,7 +112,7 @@
           <p>Frango crocante frito no azeite, coleslaw de repolho roxo, jalapeño e maionese de limão.</p>
           <div class="card-footer">
             <span class="price">R$ 28,90</span>
-            <button class="btn-add" onclick="adicionarItem(this, 'Void Chicken', 'R$ 28,90')">+ Adicionar</button>
+            <button class="btn-add" onclick="adicionarItem(this, 'Void Chicken', 28.90)">+ Adicionar</button>
           </div>
         </div>
       </div>
@@ -82,7 +124,7 @@
           <p>Fritas carregadas com cheddar quente, bacon e molho da casa.</p>
           <div class="card-footer">
             <span class="price">R$ 18,90</span>
-            <button class="btn-add" onclick="adicionarItem(this, 'Neon Fries', 'R$ 18,90')">+ Adicionar</button>
+            <button class="btn-add" onclick="adicionarItem(this, 'Neon Fries', 18.90)">+ Adicionar</button>
           </div>
         </div>
       </div>
@@ -94,7 +136,7 @@
           <p>Milkshake 500ml com sorvete artesanal. Sabores: morango, chocolate ou baunilha.</p>
           <div class="card-footer">
             <span class="price">R$ 22,90</span>
-            <button class="btn-add" onclick="adicionarItem(this, 'Cyber Shake', 'R$ 22,90')">+ Adicionar</button>
+            <button class="btn-add" onclick="adicionarItem(this, 'Cyber Shake', 22.90)">+ Adicionar</button>
           </div>
         </div>
       </div>
@@ -106,7 +148,7 @@
           <p>Qualquer burger + Neon Fries G + Cyber Shake 500ml. O combo completo.</p>
           <div class="card-footer">
             <span class="price">R$ 59,90</span>
-            <button class="btn-add" onclick="adicionarItem(this, 'Combo Overload', 'R$ 59,90')">+ Adicionar</button>
+            <button class="btn-add" onclick="adicionarItem(this, 'Combo Overload', 59.90)">+ Adicionar</button>
           </div>
         </div>
       </div>
@@ -150,8 +192,8 @@
       <img src="chef.png" alt="Chef da Neon Burger" />
       <div class="sobre-texto">
         <h2>Nossa história</h2>
-        <p>Quando a gente criou o Neon Burger, a ideia era simples: fazer hambúrguer para os professores da ETEC de Registro.</p>
-        <p>Aí, uma vez, um deles gostou tanto que desenvolveu um novo sistema onde se cria hambúrgueres por código. Hoje em dia, ele é o nosso chef mais foda — conhecido como Diego Max O Goat.</p>
+        <p>Quando a gente criou o Neon Burger, a ideia era fazer hambúrguer para os professores da ETEC de Registro.</p>
+        <p>Aí, uma vez, um deles gostou tanto que desenvolveu um novo sistema onde se cria hambúrgueres por código. Hoje em dia, ele é o nosso chef mais foda.Conhecido como Diego Max O Goat.</p>
         <button class="btn-primary">Nossa história completa</button>
       </div>
     </div>
@@ -241,37 +283,129 @@
   <!-- NOTIFICAÇÃO -->
   <div class="notificacao" id="notificacao"></div>
 
+  <!-- CARRINHO MODAL -->
+  <div class="cart-modal-overlay" id="cartOverlay" onclick="fecharCarrinhoFora(event)">
+    <div class="cart-modal">
+      <div class="cart-modal-header">
+        <h2>🛒 Seu Carrinho</h2>
+        <button class="cart-close" onclick="fecharCarrinho()">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="cart-empty">Seu carrinho está vazio.<br/>Adicione itens do menu!</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+        <button class="btn-checkout" onclick="finalizarPedido()">Finalizar Pedido</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    let totalItens = 0;
+    // Estado do carrinho
+    let carrinho = [];
 
     function adicionarItem(btn, nome, preco) {
-      totalItens++;
-      document.getElementById('cartCount').textContent = totalItens;
-      mostrarNotificacao(nome + ' adicionado! ' + preco);
+      const idx = carrinho.findIndex(i => i.nome === nome);
+      if (idx >= 0) {
+        carrinho[idx].qty++;
+      } else {
+        carrinho.push({ nome, preco, qty: 1 });
+      }
+      atualizarCarrinhoUI();
+      mostrarNotificacao(nome + ' adicionado! R$ ' + preco.toFixed(2).replace('.', ','));
       btn.textContent = '✓ Adicionado';
-      setTimeout(function () {
-        btn.textContent = '+ Adicionar';
-      }, 1500);
+      setTimeout(() => { btn.textContent = '+ Adicionar'; }, 1500);
+    }
+
+    function removerItem(nome) {
+      carrinho = carrinho.filter(i => i.nome !== nome);
+      atualizarCarrinhoUI();
+    }
+
+    function alterarQty(nome, delta) {
+      const idx = carrinho.findIndex(i => i.nome === nome);
+      if (idx < 0) return;
+      carrinho[idx].qty += delta;
+      if (carrinho[idx].qty <= 0) carrinho.splice(idx, 1);
+      atualizarCarrinhoUI();
+    }
+
+    function atualizarCarrinhoUI() {
+      const total = carrinho.reduce((s, i) => s + i.preco * i.qty, 0);
+      const count = carrinho.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+
+      const container = document.getElementById('cartItems');
+      if (carrinho.length === 0) {
+        container.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.<br/>Adicione itens do menu!</p>';
+        return;
+      }
+      container.innerHTML = carrinho.map(item => `
+        <div class="cart-item">
+          <div>
+            <div class="cart-item-name">${item.nome}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="cart-item-qty">
+              <button class="qty-btn" onclick="alterarQty('${item.nome}', -1)">−</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="alterarQty('${item.nome}', 1)">+</button>
+            </div>
+            <span class="cart-item-price">R$ ${(item.preco * item.qty).toFixed(2).replace('.', ',')}</span>
+            <button class="cart-item-remove" onclick="removerItem('${item.nome}')" title="Remover">🗑</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function abrirCarrinho() {
+      document.getElementById('cartOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharCarrinho() {
+      document.getElementById('cartOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function fecharCarrinhoFora(e) {
+      if (e.target === document.getElementById('cartOverlay')) fecharCarrinho();
     }
 
     function mostrarNotificacao(msg) {
       const notif = document.getElementById('notificacao');
       notif.textContent = msg;
       notif.classList.add('show');
-      setTimeout(function () {
-        notif.classList.remove('show');
-      }, 2500);
+      setTimeout(() => { notif.classList.remove('show'); }, 2500);
     }
 
     function fazerPedido() {
-      if (totalItens === 0) {
+      if (carrinho.length === 0) {
         mostrarNotificacao('Adicione itens ao carrinho primeiro!');
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
       } else {
-        mostrarNotificacao('Pedido com ' + totalItens + ' item(s) enviado!');
+        abrirCarrinho();
       }
     }
 
+    function finalizarPedido() {
+      if (carrinho.length === 0) {
+        mostrarNotificacao('Carrinho vazio!');
+        return;
+      }
+      const total = carrinho.reduce((s, i) => s + i.preco * i.qty, 0);
+      mostrarNotificacao('Pedido enviado! Total: R$ ' + total.toFixed(2).replace('.', ','));
+      carrinho = [];
+      atualizarCarrinhoUI();
+      fecharCarrinho();
+    }
+
     function resgatarCupom() {
+      navigator.clipboard?.writeText('DiegoMaxOGoat').catch(() => {});
       mostrarNotificacao('Cupom DiegoMaxOGoat copiado!');
     }
   </script>
