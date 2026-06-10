@@ -3,412 +3,254 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEON BURGER — Hamburgueria do Futuro</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <title>Neon Burger — Hamburgueria</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <header class="header">
-    <div class="container">
-      <div class="nav">
-        <div class="logo">NEON BURGER</div>
-        <nav>
-          <a href="#home">INICIO</a>
-          <a href="#menu">MENU</a>
-          <a href="#sobre">SOBRE</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contato">CONTATO</a>
-        </nav>
-        <div class="nav-right">
-          <div class="cart-indicator">
-            <span class="cart-icon">&#9781;</span>
-            <span class="cart-count" id="cartCount">0</span>
-          </div>
-          <div class="nav-status">
-            <span class="status-dot"></span>
-            <span class="status-text">OPEN 24H</span>
-          </div>
-        </div>
-      </div>
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="logo">NEON BURGER</div>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="cart">
+      🛒 Carrinho <span id="cartCount">0</span>
     </div>
   </header>
 
-  <main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <h1>O sabor do futuro</h1>
+    <p>Smash burgers feitos na hora, carne fresca e muito sabor.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="fazerPedido()">Fazer pedido</button>
+      <button class="btn-secondary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Ver menu</button>
+    </div>
+  </section>
 
-    <section class="hero" id="home">
-      <div class="hero-bg">
-        <div class="glow glow-1"></div>
-        <div class="glow glow-2"></div>
-      </div>
+  <!-- MENU -->
+  <section id="menu">
+    <h2 class="section-title">Nosso Menu</h2>
+    <p class="section-subtitle">Escolha o seu favorito</p>
 
-      <div class="container">
-        <div class="hero-content">
-          <h1 class="hero-title">
-            <span>O SABOR DO</span>
-            <span class="glitch" data-text="FUTURO">FUTURO</span>
-          </h1>
-          <p class="hero-sub">Smash burgers feitos na hora, do nosso jeito.<br/>Carne fresca, pão macio e muito sabor.</p>
-          <div class="hero-cta">
-            <button class="btn btn-primary" onclick="fazerPedido()">FAZER PEDIDO</button>
-            <button class="btn btn-ghost" id="btnVerMenu">VER MENU</button>
-          </div>
-          <div class="hero-stats">
-            <div class="stat"><span class="stat-num">4.9</span><span class="stat-label">RATING</span></div>
-            <div class="stat-divider">|</div>
-            <div class="stat"><span class="stat-num">12K+</span><span class="stat-label">CLIENTES</span></div>
-            <div class="stat-divider">|</div>
-            <div class="stat"><span class="stat-num">87</span><span class="stat-label">COMBOS</span></div>
-          </div>
-        </div>
-        <div class="hero-image-wrap">
-          <div class="image-frame">
-            <img src="hero-burger.png" alt="Smash burger da Neon Burger" />
+    <div class="cards">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&h=320&fit=crop" alt="Neon Smash" />
+        <div class="card-body">
+          <h3>Neon Smash</h3>
+          <p>Dois smash patties 120g, queijo americano defumado, molho especial e pickles crocantes.</p>
+          <div class="card-footer">
+            <span class="price">R$ 32,90</span>
+            <button class="btn-add" onclick="adicionarItem(this, 'Neon Smash', 'R$ 32,90')">+ Adicionar</button>
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="menu" id="menu">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">SELEÇÃO DE ITENS</div>
-          <h2 class="section-title">NOSSO MENU</h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="cards">
-
-          <div class="card">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&h=320&fit=crop" alt="Neon Smash" />
-              <div class="card-badge">MAIS PEDIDO</div>
-            </div>
-            <div class="card-content">
-              <div class="card-id">ID: 001</div>
-              <h3>NEON SMASH</h3>
-              <p>Dois smash patties 120g, queijo americano defumado, molho neon especial e pickles crocantes.</p>
-              <div class="card-footer">
-                <span class="price">R$ 32,90</span>
-                <button class="btn-add" onclick="adicionarItem(this, 'NEON SMASH', 'R$ 32,90')">+ ADICIONAR</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card card-featured">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=500&h=320&fit=crop" alt="Volt Double" />
-              <div class="card-badge badge-red">EXCLUSIVO</div>
-            </div>
-            <div class="card-content">
-              <div class="card-id">ID: 002</div>
-              <h3>VOLT DOUBLE</h3>
-              <p>Triple smash 180g, cheddar derretido, bacon crocante, cebola caramelizada e aioli de pimenta.</p>
-              <div class="card-footer">
-                <span class="price">R$ 44,90</span>
-                <button class="btn-add" onclick="adicionarItem(this, 'VOLT DOUBLE', 'R$ 44,90')">+ ADICIONAR</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1671106571674-a89083d27e60?w=500&h=320&fit=crop" alt="Void Chicken" />
-              <div class="card-badge badge-blue">FRANGO</div>
-            </div>
-            <div class="card-content">
-              <div class="card-id">ID: 003</div>
-              <h3>VOID CHICKEN</h3>
-              <p>Frango crocante frito no azeite, coleslaw de repolho roxo, jalapeño e maionese de limão.</p>
-              <div class="card-footer">
-                <span class="price">R$ 28,90</span>
-                <button class="btn-add" onclick="adicionarItem(this, 'VOID CHICKEN', 'R$ 28,90')">+ ADICIONAR</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1639744210631-209fce3e256c?w=500&h=320&fit=crop" alt="Neon Fries" />
-            </div>
-            <div class="card-content">
-              <div class="card-id">ID: 004</div>
-              <h3>NEON FRIES</h3>
-              <p>Fritas duplas carregadas no cheddar quente, bacon e um molho da casa que não brinca em serviço. Vêm pesadas — e não é pra dividir.</p>
-              <div class="card-footer">
-                <span class="price">R$ 18,90</span>
-                <button class="btn-add" onclick="adicionarItem(this, 'NEON FRIES', 'R$ 18,90')">+ ADICIONAR</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1553787499-6f9133860278?w=500&h=320&fit=crop" alt="Cyber Shake" />
-            </div>
-            <div class="card-content">
-              <div class="card-id">ID: 005</div>
-              <h3>CYBER SHAKE</h3>
-              <p>Milkshake 500ml feito com sorvete artesanal. Sabores: Neon Morango, Void Chocolate ou Volt Baunilha.</p>
-              <div class="card-footer">
-                <span class="price">R$ 22,90</span>
-                <button class="btn-add" onclick="adicionarItem(this, 'CYBER SHAKE', 'R$ 22,90')">+ ADICIONAR</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=500&h=320&fit=crop" alt="Combo Overload" />
-              <div class="card-badge badge-yellow">COMBO</div>
-            </div>
-            <div class="card-content">
-              <div class="card-id">ID: 006</div>
-              <h3>COMBO OVERLOAD</h3>
-              <p>Qualquer burger + Neon Fries G + Cyber Shake 500ml. O pacote completo para sobreviver a noite.</p>
-              <div class="card-footer">
-                <span class="price">R$ 59,90</span>
-                <button class="btn-add" onclick="adicionarItem(this, 'COMBO OVERLOAD', 'R$ 59,90')">+ ADICIONAR</button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="perks">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">DIFERENCIAIS</div>
-          <h2 class="section-title">POR QUE NEON BURGER</h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="perks-grid">
-          <div class="perk">
-            <span class="perk-n">01</span>
-            <h3>Carne 100% Angus</h3>
-            <p>Carne fresca moída todos os dias. Nada de congelados ou ponto errado.</p>
-          </div>
-          <div class="perk">
-            <span class="perk-n">02</span>
-            <h3>Smash na chapa</h3>
-            <p>Aquela crosta caramelizada que só a chapa bem quente consegue entregar.</p>
-          </div>
-          <div class="perk">
-            <span class="perk-n">03</span>
-            <h3>Pão artesanal</h3>
-            <p>Brioche assado diariamente, macio por dentro e dourado por fora.</p>
-          </div>
-          <div class="perk">
-            <span class="perk-n">04</span>
-            <h3>Feito na hora</h3>
-            <p>Seu pedido só começa depois que você pede. Sempre quentinho.</p>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=500&h=320&fit=crop" alt="Volt Double" />
+        <div class="card-body">
+          <h3>Volt Double</h3>
+          <p>Triple smash 180g, cheddar derretido, bacon crocante, cebola caramelizada e aioli de pimenta.</p>
+          <div class="card-footer">
+            <span class="price">R$ 44,90</span>
+            <button class="btn-add" onclick="adicionarItem(this, 'Volt Double', 'R$ 44,90')">+ Adicionar</button>
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="process">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">PASSO A PASSO</div>
-          <h2 class="section-title">DO PEDIDO À CHAPA</h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="steps">
-          <div class="step">
-            <span class="step-num">01</span>
-            <h3>Escolha</h3>
-            <p>Monte seu pedido pelo cardápio do jeito que você gosta.</p>
-          </div>
-          <div class="step">
-            <span class="step-num">02</span>
-            <h3>Chapa quente</h3>
-            <p>Smasheamos a carne na hora, selando todo o suco e o sabor.</p>
-          </div>
-          <div class="step">
-            <span class="step-num">03</span>
-            <h3>Montagem</h3>
-            <p>Pão na medida, queijo derretido e os molhos da casa.</p>
-          </div>
-          <div class="step">
-            <span class="step-num">04</span>
-            <h3>Entrega</h3>
-            <p>Embalado com cuidado e direto pra sua mesa ou sua casa.</p>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1671106571674-a89083d27e60?w=500&h=320&fit=crop" alt="Void Chicken" />
+        <div class="card-body">
+          <h3>Void Chicken</h3>
+          <p>Frango crocante frito no azeite, coleslaw de repolho roxo, jalapeño e maionese de limão.</p>
+          <div class="card-footer">
+            <span class="price">R$ 28,90</span>
+            <button class="btn-add" onclick="adicionarItem(this, 'Void Chicken', 'R$ 28,90')">+ Adicionar</button>
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="numbers">
-      <div class="container">
-        <div class="num-row">
-          <div class="numbox"><span class="numbox-val">50K+</span><span class="numbox-label">BURGERS SERVIDOS</span></div>
-          <div class="numbox"><span class="numbox-val">5</span><span class="numbox-label">ANOS NA ATIVA</span></div>
-          <div class="numbox"><span class="numbox-val">4.9</span><span class="numbox-label">AVALIAÇÃO MÉDIA</span></div>
-          <div class="numbox"><span class="numbox-val">100%</span><span class="numbox-label">CARNE ANGUS</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="reviews">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">AVALIAÇÕES</div>
-          <h2 class="section-title">QUEM PROVOU, APROVOU</h2>
-          <div class="section-line"></div>
-          <p class="reviews-count">67 avaliações · nota média 4.9</p>
-        </div>
-
-        <div class="reviews-row">
-          <div class="review">
-            <div class="stars">★★★★★</div>
-            <p>Vim comer um lanche e acabei voltando três vezes na mesma semana kkkk</p>
-            <span class="review-by">— Mister Patapim</span>
-          </div>
-          <div class="review">
-            <div class="stars">★★★★★</div>
-            <p>Slk, essa hamburgueria veio mesmo do futuro. Coisa linda</p>
-            <span class="review-by">— Gomão</span>
-          </div>
-          <div class="review">
-            <div class="stars">★★★★★</div>
-            <p>Melhor hambúrguer do mundo, vale cada centavo</p>
-            <span class="review-by">— Jota Vinicius</span>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1639744210631-209fce3e256c?w=500&h=320&fit=crop" alt="Neon Fries" />
+        <div class="card-body">
+          <h3>Neon Fries</h3>
+          <p>Fritas carregadas com cheddar quente, bacon e molho da casa.</p>
+          <div class="card-footer">
+            <span class="price">R$ 18,90</span>
+            <button class="btn-add" onclick="adicionarItem(this, 'Neon Fries', 'R$ 18,90')">+ Adicionar</button>
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="sobre" id="sobre">
-      <div class="container">
-        <div class="sobre-grid">
-          <div class="sobre-image-col">
-            <div class="image-frame sobre-img-wrap">
-              <img src="chef.png" alt="Chef da Neon Burger" />
-            </div>
-          </div>
-          <div class="sobre-texto">
-            <div class="section-tag">NOSSA HISTÓRIA</div>
-            <h2 class="section-title">COMO TUDO <br/><span class="text-neon">COMEÇOU</span></h2>
-            <p>Quando a gente criou o Neon Burger, a ideia era simples: fazer hambúrguer para os professores da ETEC de Registro.</p>
-            <p>Aí, uma vez, um deles gostou tanto que desenvolveu um novo sistema onde se cria hambúrgueres por código. Hoje em dia, ele é o nosso chef mais foda, fazendo hambúrgueres com uma facilidade nunca antes vista. Conhecido como Diego Max O Goat.</p>
-
-            <ul class="beneficios">
-              <li><span class="benefit-icon">▸</span> Carne bovina 100% Angus fresca</li>
-              <li><span class="benefit-icon">▸</span> Pão brioche artesanal assado diariamente</li>
-              <li><span class="benefit-icon">▸</span> Ingredientes de fornecedores locais</li>
-              <li><span class="benefit-icon">▸</span> Smash technique — crosta perfeita garantida</li>
-            </ul>
-
-            <div class="sobre-cta">
-              <button class="btn btn-primary">NOSSA HISTÓRIA COMPLETA</button>
-            </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1553787499-6f9133860278?w=500&h=320&fit=crop" alt="Cyber Shake" />
+        <div class="card-body">
+          <h3>Cyber Shake</h3>
+          <p>Milkshake 500ml com sorvete artesanal. Sabores: morango, chocolate ou baunilha.</p>
+          <div class="card-footer">
+            <span class="price">R$ 22,90</span>
+            <button class="btn-add" onclick="adicionarItem(this, 'Cyber Shake', 'R$ 22,90')">+ Adicionar</button>
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="faq" id="faq">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">DÚVIDAS</div>
-          <h2 class="section-title">PERGUNTAS FREQUENTES</h2>
-          <div class="section-line"></div>
-        </div>
-
-        <div class="faq-list">
-          <details>
-            <summary>Vocês fazem entrega?</summary>
-            <p>Sim, entregamos em toda a região de Registro. O prazo médio é de 30 a 45 minutos dependendo da distância.</p>
-          </details>
-          <details>
-            <summary>Tem opção vegetariana?</summary>
-            <p>Temos um burger de grão-de-bico e também conseguimos adaptar alguns itens do menu. É só avisar no pedido.</p>
-          </details>
-          <details>
-            <summary>Qual é o horário de funcionamento?</summary>
-            <p>A gente abre todos os dias, das 18h às 2h. Nos fins de semana o atendimento vai até mais tarde.</p>
-          </details>
-          <details>
-            <summary>Como funciona o cupom de desconto?</summary>
-            <p>Use o código no app ou informe no balcão antes de fechar o pedido. O desconto vale para o primeiro pedido.</p>
-          </details>
-          <details>
-            <summary>Aceitam reservas?</summary>
-            <p>Sim, para grupos a partir de 6 pessoas. Chame a gente no Instagram ou pelo telefone para reservar.</p>
-          </details>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=500&h=320&fit=crop" alt="Combo Overload" />
+        <div class="card-body">
+          <h3>Combo Overload</h3>
+          <p>Qualquer burger + Neon Fries G + Cyber Shake 500ml. O combo completo.</p>
+          <div class="card-footer">
+            <span class="price">R$ 59,90</span>
+            <button class="btn-add" onclick="adicionarItem(this, 'Combo Overload', 'R$ 59,90')">+ Adicionar</button>
+          </div>
         </div>
       </div>
-    </section>
 
-    <section class="cta-banner">
-      <div class="container">
-        <div class="cta-content">
-          <div class="cta-tag">OFERTA LIMITADA</div>
-          <h2>PRIMEIRO PEDIDO<br/><span class="text-neon">20% OFF</span></h2>
-          <p>Use o código <strong>DiegoMaxOGoat</strong> no app ou no balcão.</p>
-          <button class="btn btn-primary" onclick="resgatarCupom()">RESGATAR AGORA</button>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-  </main>
-
-  <footer class="footer" id="contato">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <div class="footer-logo">NEON BURGER</div>
-          <p>Hamburgueria do futuro.<br/>Registro, SP — Brasil.</p>
+  <!-- DIFERENCIAIS -->
+  <div class="perks-section">
+    <div class="perks-inner">
+      <h2 class="section-title">Por que Neon Burger?</h2>
+      <p class="section-subtitle">O que nos diferencia</p>
+      <div class="perks-grid">
+        <div class="perk">
+          <div class="perk-icon">🥩</div>
+          <h3>Carne 100% Angus</h3>
+          <p>Carne fresca moída todos os dias. Nada de congelados.</p>
         </div>
-        <div class="footer-links">
-          <h4>NAVEGAÇÃO</h4>
-          <a href="#home">Inicio</a>
-          <a href="#menu">Menu</a>
-          <a href="#sobre">Nossa História</a>
-          <a href="#faq">FAQ</a>
+        <div class="perk">
+          <div class="perk-icon">🔥</div>
+          <h3>Smash na chapa</h3>
+          <p>Crosta caramelizada que só a chapa bem quente consegue entregar.</p>
         </div>
-        <div class="footer-links">
-          <h4>CONTATO</h4>
-          <a href="#">contato@neonburger.com.br</a>
-          <a href="#">(13) 9999-4040</a>
-          <a href="#">Rua do Comércio, 404 — Registro, SP</a>
+        <div class="perk">
+          <div class="perk-icon">🍞</div>
+          <h3>Pão artesanal</h3>
+          <p>Brioche assado diariamente, macio por dentro e dourado por fora.</p>
         </div>
-        <div class="footer-links">
-          <h4>REDES</h4>
-          <a href="#">Instagram</a>
-          <a href="#">TikTok</a>
-          <a href="#">X (Twitter)</a>
+        <div class="perk">
+          <div class="perk-icon">⚡</div>
+          <h3>Feito na hora</h3>
+          <p>Seu pedido só começa depois que você pede. Sempre quentinho.</p>
         </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2025 NEON BURGER. Todos os direitos reservados.</p>
       </div>
     </div>
-  </footer>
+  </div>
 
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="sobre-grid">
+      <img src="chef.png" alt="Chef da Neon Burger" />
+      <div class="sobre-texto">
+        <h2>Nossa história</h2>
+        <p>Quando a gente criou o Neon Burger, a ideia era simples: fazer hambúrguer para os professores da ETEC de Registro.</p>
+        <p>Aí, uma vez, um deles gostou tanto que desenvolveu um novo sistema onde se cria hambúrgueres por código. Hoje em dia, ele é o nosso chef mais foda — conhecido como Diego Max O Goat.</p>
+        <button class="btn-primary">Nossa história completa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section>
+    <h2 class="section-title">Quem provou, aprovou</h2>
+    <p class="section-subtitle">67 avaliações · nota média 4.9 ⭐</p>
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>Vim comer um lanche e acabei comendo até o chefe kakkakakakak</p>
+        <span class="review-by">— Mister Patapim</span>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>Slk, essa hamburgueria veio mesmo do futuro. Coisa linda</p>
+        <span class="review-by">— Gomão</span>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>Melhor hambúrguer do mundo, vale cada centavo</p>
+        <span class="review-by">— Jota Vinicius</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2 class="section-title">Perguntas frequentes</h2>
+    <p class="section-subtitle">Dúvidas comuns</p>
+    <div class="faq-list">
+      <details>
+        <summary>Vocês fazem entrega?</summary>
+        <p>Sim, entregamos em toda a região de Registro. O prazo médio é de 30 a 45 minutos.</p>
+      </details>
+      <details>
+        <summary>Tem opção vegetariana?</summary>
+        <p>Temos um burger de grão-de-bico e também conseguimos adaptar alguns itens. É só avisar no pedido.</p>
+      </details>
+      <details>
+        <summary>Qual é o horário de funcionamento?</summary>
+        <p>Todos os dias, das 18h às 2h. Nos fins de semana o atendimento vai até mais tarde.</p>
+      </details>
+      <details>
+        <summary>Como funciona o cupom de desconto?</summary>
+        <p>Use o código no app ou informe no balcão antes de fechar o pedido. Vale para o primeiro pedido.</p>
+      </details>
+      <details>
+        <summary>Aceitam reservas?</summary>
+        <p>Sim, para grupos a partir de 6 pessoas. Chame a gente no Instagram ou pelo telefone.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <h2>Primeiro pedido com 20% OFF</h2>
+    <p>Use o código <strong>DiegoMaxOGoat</strong> no app ou no balcão.</p>
+    <button class="btn-dark" onclick="resgatarCupom()">Resgatar agora</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contato">
+    <div class="footer-brand">
+      <div class="footer-logo">NEON BURGER</div>
+      <p>Hamburgueria do futuro.<br/>Registro, SP — Brasil.</p>
+    </div>
+    <div class="footer-col">
+      <h4>CONTATO</h4>
+      <a href="#">contato@neonburger.com.br</a>
+      <a href="#">(13) 9999-4040</a>
+      <a href="#">Rua do Comércio, 404 — Registro, SP</a>
+    </div>
+    <div class="footer-col">
+      <h4>REDES SOCIAIS</h4>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">X (Twitter)</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Neon Burger. Todos os direitos reservados.</p>
+  </div>
+
+  <!-- NOTIFICAÇÃO -->
   <div class="notificacao" id="notificacao"></div>
 
   <script>
     let totalItens = 0;
 
-    document.getElementById('btnVerMenu').addEventListener('click', function () {
-      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
-    });
-
     function adicionarItem(btn, nome, preco) {
       totalItens++;
       document.getElementById('cartCount').textContent = totalItens;
       mostrarNotificacao(nome + ' adicionado! ' + preco);
-
-      btn.textContent = '✓ ADICIONADO';
+      btn.textContent = '✓ Adicionado';
       setTimeout(function () {
-        btn.textContent = '+ ADICIONAR';
+        btn.textContent = '+ Adicionar';
       }, 1500);
     }
 
@@ -430,7 +272,7 @@
     }
 
     function resgatarCupom() {
-      mostrarNotificacao('Cupom DiegoMaxOGoat copiado! Use no app.');
+      mostrarNotificacao('Cupom DiegoMaxOGoat copiado!');
     }
   </script>
 
